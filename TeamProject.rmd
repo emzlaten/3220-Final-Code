@@ -1,7 +1,7 @@
 ---
-title: "Team 5 Deliverable 2"
+title: "Team 5 Final Report: Predicting Electric Vehicle Purchase Intent"
 subtitle: Ryan Barile, Austin Fischbach, Erick Ramirez, Emery Zlaten
-date: "2026-11-17"
+date: "2026-11-29"
 output:
   html_document: default
   pdf_document: default
@@ -11,64 +11,55 @@ output:
 
 ### Problem Definition
 
-1.1 The central focus of this dataset is to provide insights into the factors influencing peoples' willingness to consider purchasing an electric vehicle (EV). In particular, this dataset includes factors ranging from peoples' age, income, and daily commute to their range anxiety level, environmental concern level, and whether or not a subsidy is available.   
+1.1 The central focus of this dataset is to provide insights into the factors influencing peoples' willingness to consider purchasing an electric vehicle (EV). In particular, this dataset includes factors ranging from peoples' age, income, and daily commute to their range anxiety level, environmental concern level, and whether or not a subsidy is available.
 
 1.2 The target audience may include any of the following:
 
-* Automotive Original Equipment Manufacturers (OEMs): OEMs have a vested interest in consumer behavior and trends in
-particular automotive subgroups. Electric vehicles are growing in popularity and charging stations are becoming more prevalent across the United States. This information may assist OEMs in determining the amount of resources they divert towards an electric fleet.
+- Automotive Original Equipment Manufacturers (OEMs): OEMs have a vested interest in consumer behavior and trends in particular automotive subgroups. Electric vehicles are growing in popularity and charging stations are becoming more prevalent across the United States. This information may assist OEMs in determining the amount of resources they divert towards an electric fleet.
 
-* Local City Governments: Public charging stations require investment and planning from government. This data and analysis may assist in determining to what degree charging stations should be prioritized for the benefit of their citizens. 
+- Local City Governments: Public charging stations require investment and planning from government. This data and analysis may assist in determining to what degree charging stations should be prioritized for the benefit of their citizens.
 
-* Electric Utilities: Power companies would benefit from knowing how prevalent EVs are and how much they're influenced by local charging stations. If charging stations increased, there may be a change in peoples' willingness to buy EVs, and thus increase usage on these stations.  
+- Electric Utilities: Power companies would benefit from knowing how prevalent EVs are and how much they're influenced by local charging stations. If charging stations increased, there may be a change in peoples' willingness to buy EVs, and thus increase usage on these stations.
 
+1.3 Related Work: Prediction of Electic Vehicle (EV) sales is a big topic today. There are many approaches being used. In one study we found, researchers from National Pingtung University in Taiwan used Machine Learning to predict trends of EV sales on a macro scale. They talk about how machine learning has replaced more traditional linear regression or similar models. They also heavily considered the environmental impact of a large portion of the population switching to EVs. An article by Bloomberg addressed the trending topic of the proportion of EV ownership by country. These trends can tell manufacturers which countries to focus on. Many automotive manufacturers also run their own studies to help determine the viability of EV production. Most of these studies are focused on global or national trends. However, our project is focused on the prediction of whether individuals will purchase an EV or not.
 
-1.3 Related Work: Prediction of Electic Vehicle (EV) sales is a big topic today. There are many approaches being used. In one study we found, researchers from National Pingtung University in Taiwan used Machine Learning to predict trends of EV sales on a macro scale. They talk about how machine learning has replaced more traditional linear regression or similar models. They also heavily considered the environmental impact of a large portion of the population switching to EVs. An article by Bloomberg addressed the trending topic of the proportion of EV ownership by country. These trends can tell manufacturers which countries to focus on. Many automotive manufacturers also run their own studies to help determine the viability of EV production. Most of these studies are focused on global or national trends. However, our project is focused on the prediction of whether individuals will purchase an EV or not. 
+(Citations: <https://www.sciencedirect.com/org/science/article/pii/S1062737523000574#secd5e912>, <https://about.bnef.com/insights/clean-transport/electric-vehicle-outlook/>)
 
-(Citations: https://www.sciencedirect.com/org/science/article/pii/S1062737523000574#secd5e912, https://about.bnef.com/insights/clean-transport/electric-vehicle-outlook/)
+1.4 For measuring accuracy, since there is a large class imbalance (approximately 82.5% with 0 on Will_Buy_EV), a naive model assuming 0 for all data points would yield an 82.5% accuracy. So, accuracy will be a poor measure of success. Thus, measuring success will be done with the following:
 
+- AUC/ROC: Measuring a model's discriminatory power.
 
-1.4 For measuring accuracy, since there is a large class imbalance (approximately 82.5% with 0 on Will_Buy_EV), a naive model assuming 0 for all data points would yield an 82.5% accuracy. So, accuracy will be a poor measure of success. Thus, measuring success will be done with the following:  
-
-* AUC/ROC: Measuring a model's discriminatory power.
-
-* Precision, Recall, and F1 Score: Ensuring the model minimizes false positives and false negatives.
-
-* AIC/BIC: Comparing model performance across all four models used.
+- Precision, Recall, and F1 Score: Ensuring the model minimizes false positives and false negatives.
 
 ## 2. Data and Exploratory Analysis
 
-2.1 The data set includes 15 features, including numerical, categorical, and character data types. The target feature is "Will_Buy_EV" which states whether an individual will express interest in buying an EV (0 for no, 1 for yes). The data is based on a real world situation but is synthetically-generated. 
+2.1 The data set includes 15 features, including numerical, categorical, and character data types. The target feature is "Will_Buy_EV" which states whether an individual will express interest in buying an EV (0 for no, 1 for yes). The data is based on a real world situation but is synthetically-generated.
 
+Summary of Features:
 
-Summary of Features: 
-
-| Feature | Data Type |
-| :----------------------: | :------------------: |
-| **ID** | Integer |
-| **Age** | Integer |
-| **Annual Income USD** | Double |
-| **Daily Commute (km)** | Double |
-| **Number of Cars Owned** | Integer | 
-| **Charging Stations Near Home** | Integer |
-| **Charging Stations Near Work** | Integer |
-| **Environmental Concern Level** | Double |
-| **Gender** | Character |
-| **City Type** | Character |
-| **Current Car Type** | Character |
-| **Home Charging Possible** | Character |
-| **Subsidy Available** | Character |
-| **Range Anxiety Level** | Character |
-| **Will Buy EV** | Integer |
+|             Feature             | Data Type |
+|:-------------------------------:|:---------:|
+|             **ID**              |  Integer  |
+|             **Age**             |  Integer  |
+|      **Annual Income USD**      |  Double   |
+|     **Daily Commute (km)**      |  Double   |
+|    **Number of Cars Owned**     |  Integer  |
+| **Charging Stations Near Home** |  Integer  |
+| **Charging Stations Near Work** |  Integer  |
+| **Environmental Concern Level** |  Double   |
+|           **Gender**            | Character |
+|          **City Type**          | Character |
+|      **Current Car Type**       | Character |
+|   **Home Charging Possible**    | Character |
+|      **Subsidy Available**      | Character |
+|     **Range Anxiety Level**     | Character |
+|         **Will Buy EV**         |  Integer  |
 
 Looking at the structure of classes in the training dataset, 82.54% of individuals indicated no intent to purchase an EV, while 18.46% indicated an intent to purchase an EV.
 
-2.2 Since this was a synthetically-generated dataset, there were no missing data points in any of the rows. The only transformation was to convert the target variable to a factor for plotting purposes. We found outliers for most of the numerical features, but given the large dataset, we decided not to remove any instances. 
+2.2 Since this was a synthetically-generated dataset, there were no missing data points in any of the rows. The only transformation was to convert the target variable to a factor for plotting purposes. We found outliers for most of the numerical features, but given the large dataset, we decided not to remove any instances.
 
 2.3 The packages used so far are dplyr and tidymodels. dplyr is being used for the arrange() function to sort columns. tidymodels is used to generate training, validation, and test sets.
-
-
-
 
 ```{r setup1, echo=FALSE, include=FALSE}
 
@@ -76,6 +67,7 @@ Looking at the structure of classes in the training dataset, 82.54% of individua
 suppressPackageStartupMessages(library(dplyr)) #arrange func
 suppressPackageStartupMessages(library(tidymodels)) #training/test split
 suppressPackageStartupMessages(library(janitor)) #make_clean_names/clean_names() if needed
+suppressPackageStartupMessages(library(ggrepel)) #labeling graphs
 
 train_data <- read.csv("train.csv")
 sum(!complete.cases(train_data))
@@ -138,7 +130,6 @@ boxplot_i$stats
 
 ```
 
-
 ```{r Proportion of Will_Buy_EV, echo=FALSE, include=FALSE}
 
 summary(train_data$Will_Buy_EV)
@@ -168,8 +159,6 @@ prop.table(table(test_data$Will_Buy_EV))
 #Naive model assuming no interest in EV will have ~82.5% accuracy
 ```
 
-
-
 ```{r Variable Selection, echo=FALSE, include=FALSE}
 report <- data.frame(Independent_Variable = character(), 
                      Correlation = numeric())
@@ -189,7 +178,6 @@ report <- report |>
 
 report
 ```
-
 
 ## Exploratory Plots
 
@@ -244,220 +232,63 @@ suppressWarnings(ggplot(train_data, aes(x = Annual_Income_USD)) +
 
 ```
 
-* Figure 1 appears to show a positive correlation between environmental concern level and one's willingness to buy an EV. This feature appears to have the strongest linear correlation, so we anticipate it to be a more important feature in predicting willingness to buy an EV.
+- Figure 1 appears to show a positive correlation between environmental concern level and one's willingness to buy an EV. This feature appears to have the strongest linear correlation, so we anticipate it to be a more important feature in predicting willingness to buy an EV.
 
-* Figure 2 shows the correlation between buying an EV dependent on age. There does not appear to be a strong correlation between the age of an individual and their willingness to buy an EV.
+- Figure 2 shows the correlation between buying an EV dependent on age. There does not appear to be a strong correlation between the age of an individual and their willingness to buy an EV.
 
-* Figure 3 shows the correlation between buying an EV dependent on annual income. There appears to be a positive linear relationship between income and willingness to buy an EV. As income increases, so does the willingness to buy an EV, on average.
+- Figure 3 shows the correlation between buying an EV dependent on annual income. There appears to be a positive linear relationship between income and willingness to buy an EV. As income increases, so does the willingness to buy an EV, on average.
 
-* Figure 4 shows the correlation between buying an EV dependent on the number of charging stations near peoples house. This graph is surprising to us, as we expected the relationship to be strong and positive.
+- Figure 4 shows the correlation between buying an EV dependent on the number of charging stations near peoples house. This graph is surprising to us, as we expected the relationship to be strong and positive.
 
-* Figure 5 shows the correlation between buying an EV dependent on the number of charging stations near work places. Similar to charging stations near home, there doesn't appear to be any relationship.
+- Figure 5 shows the correlation between buying an EV dependent on the number of charging stations near work places. Similar to charging stations near home, there doesn't appear to be any relationship.
 
-* Figure 6 shows the distribution of income present in the dataset. Incomes are generally normally distributed with some left skew due to incomes < $30K. From around 700,000 instances, the max annual income is around \$200,000 USD.
-
-
-```{r Will_Buy_EV vs ECL, fig.cap="The plot above appears to show a positive correlation between environmental concern level and one's willingness to buy an EV. This feature appears to have the strongest linear correlation, so we anticipate it to be a more important feature in predicting willingness to buy an EV.", fig.align="center",fig.dim = c(6, 5), echo=FALSE, include=FALSE}
-
-plot(train_data$Will_Buy_EV ~ train_data$Environmental_Concern_Level,
-     xlab = "Environmental Concern Level",
-     ylab = "Willingness to Buy EV (0 - No, 1 - Yes)",
-     main = "Environmental Concern Level vs Willingness to Buy EV")
-
-```
-
-```{r Will_Buy_EV vs Age, fig.cap="The plot above shows the correlation between buying an EV dependent on age. There does not appear to be a strong correlation between the age of an individual and their willingness to buy an EV.", fig.align="center",fig.dim = c(6, 5), echo=FALSE, include=FALSE}
-
-plot(train_data$Will_Buy_EV ~ train_data$Age,
-     xlab = "Age",
-     ylab = "Willingness to Buy EV (0 - No, 1 - Yes)",
-     main = "Age vs Willingness to Buy EV")
-```
-
-
-```{r Will_Buy_EV vs Income, fig.cap="The plot above shows the correlation between buying an EV dependent on annual income. There appears to be a positive linear relationship between income and willingness to buy an EV. As income increases, so does the willingness to buy an EV, on average.", fig.align="center", fig.dim = c(6, 5),echo=FALSE, include=FALSE}
-
-plot(train_data$Will_Buy_EV ~ train_data$Annual_Income_USD,
-     xlab = "Annual Income (USD)",
-     ylab = "Willingness to Buy EV (0 - No, 1 - Yes)",
-     main = "Annual Income (USD) vs Willingness to Buy EV")
-```
-
-
-```{r Will_Buy_EV vs CS Near Home, fig.cap="The plot above shows the correlation between buying an EV dependent on the number of charging stations near peoples house. This graph is surprising to us, as we expected the relationship to be strong and positive.", fig.align="center",fig.dim = c(6, 5), echo=FALSE, include=FALSE}
-
-plot(train_data$Will_Buy_EV ~ train_data$Charging_Stations_Near_Home,
-     xlab = "Charging Stations Near Home",
-     ylab = "Willingness to Buy EV (0 - No, 1 - Yes)",
-     main = "Charging Stations Near Home vs Willingness to Buy EV")
-```
-
-```{r Will_Buy_EV vs CS Near Work,fig.cap="The plot above shows the correlation between buying an EV dependent on the number of charging stations near work places. Similar to charging stations near home, there doesn't appear to be any relationship.", fig.align="center",fig.dim = c(4, 3), echo=FALSE, include=FALSE}
-
-plot(train_data$Will_Buy_EV ~ train_data$Charging_Stations_Near_Work,
-     xlab = "Charging Stations Near Work",
-     ylab = "Willingness to Buy EV (0 - No, 1 - Yes)",
-     main = "Charging Stations Near Work vs Willingness to Buy EV")
-```
-
-```{r Age Distribution,fig.cap="The plot above shows the distribution of ages present in the dataset. Age appears uniformly distributed in this synthetically-generated dataset. If this were a real-world dataset, we would expect a normal distribution of age.", fig.align="center",fig.dim = c(6, 5), echo=FALSE, include=FALSE}
-
-suppressWarnings(ggplot(train_data, aes(x = Age)) +
-  geom_bar() +
-  labs(x = "Age",
-       y = "Count", 
-       title = "Figure 6: Distribution of Age"))
-
-```
-
-
-```{r Income Distribution,fig.cap="The plot above shows the distribution of income present in the dataset. Incomes are generally normally distributed with some left skew due to incomes < $30K. From around 700,000 instances, the max annual income is around $200,000 USD.", fig.align="center",fig.dim = c(4, 3), echo=FALSE, include=FALSE}
-
-suppressWarnings(ggplot(train_data, aes(x = Annual_Income_USD)) +
-  geom_histogram(bins=30) +
-  labs(x = "Annual Income (USD)",
-       y = "Count", 
-       title = "Figure 7: Distribution of Annual Income (USD)"))
-```
-
-```{r,fig.cap="The plot above shows the counts of people buying a EV or not based on the environmental concern level. For an environmental concern level of 5, it is easier to see that an individual is more willing to buy an EV than not.", fig.align="center",fig.dim = c(4, 3), echo=FALSE, include=FALSE}
-
-ggplot(train_data,aes(x = Environmental_Concern_Level, fill = Will_Buy_EV)) +
-  geom_histogram(bins=5, position="dodge") +
-  labs(x = "Environmental Concern Level",
-       y = "Count", 
-       title = "Environmental Concern Plot by Willingness to Buy EV")
-
-```
-
-```{r,fig.cap="The plot above shows a boxplot showing how likely someone would buy a EV based off the environmental concern level. Of all individuals willing to buy an EV, at least 75% cite themselves with a concern level of 4 or 5, with the median being 5.", fig.align="center",fig.dim = c(4, 3), echo=FALSE, include=FALSE}
-
-ggplot(train_data, aes(x = factor(Will_Buy_EV), y = Environmental_Concern_Level,
-                       fill = factor(Will_Buy_EV))) +
-  geom_boxplot() +
-  labs(x = "Willingness to Buy EV (0 - No, 1 - Yes)",
-       y = "Environmental Concern Level", 
-       title = "Willingness to Buy EV by Environmental Concern Level")
-
-```
-
-
-```{r Will_Buy_EV vs Gender,fig.cap="The plot above shows the count of people who would buy an EV split by gender. There doesn't appear to be a large difference in willingness to buy an EV based on gender.", fig.align="center",fig.dim = c(4, 3), echo=FALSE, include=FALSE}
-
-ggplot(train_data, aes(x = Gender, fill = Will_Buy_EV)) +
-  geom_bar(position="dodge") +
-  labs(x = "Gender",
-       y = "Count", 
-       title = "Distribution of Gender by Willingness to Buy EV")
-```
-
-
-```{r Will_Buy_EV vs City Type,fig.cap="The plot above shows the count of people who would buy an EV split by which city type they live in. We found the graph surprising, since we would have expected urban drivers to be more likely to buy EVs, since access to chargers would have presumably been better.", fig.align="center",fig.dim = c(4, 3), echo=FALSE, include=FALSE}
-
-ggplot(train_data, aes(x = City_Type, fill=Will_Buy_EV)) + 
-  geom_bar(position="dodge") +
-  labs(x = "City Type",
-       y = "Count", 
-       title = "Distribution of City Type by Willingness to Buy EV")
-```
-
-```{r Prop Table by City Type,fig.cap="Proportion table of someone buying an EV based on where they live.", fig.align="center", echo=FALSE, include=FALSE}
-
-prop.table(table(City_Type = train_data$City_Type, Will_Buy_EV = train_data$Will_Buy_EV))
-
-```
-
-
-
-
-```{r Exploratory Modeling, echo=FALSE, include=FALSE}
-model1 <- glm(reformulate(variables, response="Will_Buy_EV"), data=train_data, family=binomial(link="logit")) 
-
-
-ggplot(train_data, aes(x = Environmental_Concern_Level, y = as.numeric(as.character(Will_Buy_EV)))) +
-  geom_smooth(method = "glm", method.args = list(family=binomial(link="logit")),
-              formula = y ~ x, se = TRUE) +
-  ylim(0,1)
-
-ggplot(train_data, aes(x = Annual_Income_USD, y = as.numeric(as.character(Will_Buy_EV)))) +
-  geom_smooth(method = "glm", method.args = list(family=binomial(link="logit")),
-              formula = y ~ x, se = TRUE) +
-  ylim(0,1)
-```
-
-```{r Predictions, echo=FALSE, include=FALSE}
-#hold all variables constant - copy first row 100 times
-new_data <- train_data[rep(1,100), ]
-
-#evenly space out values for ECL across the 100 rows
-new_data$Environmental_Concern_Level <- seq(
-  min(train_data$Environmental_Concern_Level),
-  max(train_data$Environmental_Concern_Level),
-  length.out = 100
-)
-
-#produce a prediction feature
-new_data$probability <- predict(model1, newdata = new_data, type="response")
-
-#plot ECL vs predictions to see trend
-ggplot(new_data, aes(x = Environmental_Concern_Level, y = probability)) +
-  geom_line() + 
-  labs(x = "Environmental Concern Level", y = "Predicted Probability of Buying an EV") +
-  ylim(0,1)
-```
-
-
-
+- Figure 6 shows the distribution of income present in the dataset. Incomes are generally normally distributed with some left skew due to incomes \< \$30K. From around 700,000 instances, the max annual income is around \$200,000 USD.
 
 ### EDA Conclusions:
-Due to this being a synthetically generated data set, there are some weird behaviors with some of the features. Age appears to be uniformly distributed which does not match real world age distribution. We hypothesized that charging station availability would have a stronger correlation, but our initial graphs seem to show that almost no correlation exists with whether or not an individual will buy an EV. Based on our exploratory plots we think that Environmental Concern Level and Annual Income will be the best linear predictors for willingness to make an EV purchase.
 
-## Methods   
+Due to this being a synthetically generated data set, there are some weird behaviors with some of the features. Age appears to be uniformly distributed which does not match real world age distribution. We hypothesized that charging station availability would have a stronger correlation, but our initial graphs seem to show that almost no correlation exists with whether or not an individual will buy an EV.
 
-1. Describe the methods you plan to use (models, data preparation, feature engineering)
+Based on our exploratory plots we think that Environmental Concern Level (ECL) and Annual Income will be the best linear predictors for willingness to make an EV purchase. Similarly, we believe there may be a non-linear interaction between ECL and Annual Income. We hypothesize that just because an individual has a high ECL doesn't necessarily mean that they will express willingness to purchase an EV. If an individual has a high ECL and the accompanying income to make that purchase, they might express interest. Otherwise, a low income may not convert that high ECL into a purchase intent. We acknowledge there may be other non-linear interactions present, but due to Annual Income and ECL being continuous variables, we will choose to target these two specifically in our approach to Logistic Regression as a multiplicative interaction term.
 
-* Baseline model: Given the high class imbalance (~82.5% individuals not expressing interest in purchasing an EV), a naive model would predict 0 for all individuals. So, it would have an accuracy of 82.5%.
+## 3.Methods
 
-* Logistic Regression - Our problem is a classification problem and logistic regression produces probabilities that certain individuals will be classified as expressing interest in buying an EV or not expressing that interest. Logistic regression only requires that the target variable be classified as a factor for predicting discrete values (0 or 1). 
+1.  Describe the methods you plan to use (models, data preparation, feature engineering)
 
-* Random Forest - Also a classification algorithm. We have numerical and categorical features, so without needing to standardize our data, we can use both in the same model, effectively separating intervals of potential indicators for predicting willingness to buy an EV or not. No additional feature engineering, specifically standardization, is required.
+- Baseline model: Given the high class imbalance (\~82.5% individuals not expressing interest in purchasing an EV), a naive model would predict 0 for all individuals. So, it would have an accuracy of 82.5%. However, since it would fail to acknowledge actual buyers, its recall and precision would both be 0, thus failing to be a useful tool for predicting potential buyers.
 
-* k-Means: Classification algorithm designed to produce clusters/centroids which attempt to categorize all data into distinct groups, each with a respective probability representing willingness to buy an EV or not. k-Means requires standardization since certain numerical features differ in scale. 
+- Logistic Regression (Emery Zlaten) - Our problem is a classification problem and Logistic Regression produces probabilities that certain individuals will be classified as expressing interest in buying an EV or not expressing that interest. Logistic regression only requires that the target variable be classified as a factor for predicting discrete values (0 or 1). We included an explicit interaction term between Annual Income and Environmental Concern Level, given our conclusions in exploratory data analysis. We believe this will meaningfully improve the predictive power of logistic regression, rather than treating all terms linearly.
 
-* e-Means: e-Means operates very similarly to k-Means but the primary difference is in the calculation of the clusters/centroids. Traditional k-Means operates on full-batch optimization, whereas e-Means resorts to mini-batch and handles updates through an exponential moving average.
+- Random Forest (Austin Fischbach) - Random Forest ensemble is a non-parametric classification algorithm - it makes no assumptions about relationships present in the data, unlike Logistic Regression. We have numerical and categorical features, so without needing to standardize our data, we can use both in the same model, effectively separating intervals of potential indicators for predicting willingness to buy an EV or not. No additional feature engineering, specifically standardization, is required.
 
-* We decided against a single classification decision tree for this project and opted for random forest, since random forest utilizes many trees to aggregate their results and produce more consistent, average results. 
+- k-Means & e-Means (Erick Ramirez & Ryan Barile): To evaluate whether natural consumer types alone can predict willingness to purchase an EV, we'll be testing two centroid-based clustering techniques with continuous variables: annual income, age, daily commute, and environmental concern level. Because both algorithms depend on Euclidean distance, we will standardize features into z-scores strictly using training data to prevent leakage. k-Means will use Lloyd's full-batch optimization, while e-Means uses mini-batch updates and an exponential moving average, prioritizing new points rather than historical points. While clustering is typically unsupervised (and does not see the target label, Will_Buy_EV), we will use a majority voting method to apply a label to all members of a particular cluster and to future members of those clusters in the validation and test set. Put simply, once clustering is complete, we will look at the proportion of 1s and 0s in each cluster and apply a baseline threshold of 0.175 (the proportion of potential buyers). Any cluster with a proportion higher than the threshold will be labeled as potential buyers (Will_Buy_EV = 1). Subsequent members from the validation set will also receive this label. Otherwise, if the proportion is below the threshold, it will be labeled as 0.
 
+- We decided against a single classification decision tree for this project and opted for random forest, since random forest utilizes many trees to aggregate their results and produce more consistent, average results.
 
-2. Justify your methods based on the problem. Mention methods you considered but did not use, and why
+2.  Justify your methods based on the problem. Mention methods you considered but did not use, and why
 
-* Each of the algorithms we decided on are intended to solve classification problems. Since our target variable is a binary (0 or 1), we aim to correctly classify individuals as expressing interest in purchasing an EV or not. Any regression algorithms that produce a continuous value are unsuitable for the task, since a value between 0 and 1 is not interpretable. Linear regression, multiple linear regression, and any nonlinear regression would subsequently fail to produce an adequate prediction to the problem. 
+- Each of the algorithms we decided on are intended to solve classification problems. Since our target variable is a binary (0 or 1), we aim to correctly classify individuals as expressing interest in purchasing an EV or not. Our methods include a range of modeling techniques: a parametric baseline (Logistic Regression), a non-parametric ensemble (Random Forests), and two unsupervised clustering approaches (e-Means and k-Means). In the case of k-Means and e-Means, we will determine whether natural clustering based on consumer behaviors and demographic information is sufficient to predict purchase intent. Each cluster will represent a unique archetype of individual and presumably each archetype has similar buying habits. This allows us to compare the results of non-linear interactions and natural clustering behavior given a select few features.
 
+## 4. Tools and Reproducibility
 
-## Tools and Reproducibility  
+1.  List the R packages and any other tools you used, and why you chose to use them
 
+- dplyr - Arrange function for sorting
 
-1. List the R packages and any other tools you used, and why you chose to use them
+- tidymodels - Training/test split
 
-* dplyr - Arrange function for sorting
+- ranger - Fast random forest implementation
 
-* tidymodels - Training/test split
+- emeansR - Implementation of e-Means
 
-* ranger - Fast random forest implementation
+- tidyverse - Used for the select() function
 
-* emeansR - Implementation of e-Means
+2.  Explain what worked well, what did not, and any tools you tried and dropped
 
-* tidyverse - Used for the select() function
+- We initially tried the rand_forest() with engine set to randomForest, but due to the data size and dimension of the data set, run time was exceptionally high. Ranger proved a much faster implementation. Using the num.threads option in Ranger, we were able to speed up execution even more. However, given that we each were operating under different hardware, we decided to use the default parameters to not produce significantly different results.
 
-2. Explain what worked well, what did not, and any tools you tried and dropped
+3.  Explain how someone else can rerun your work
 
-* We initially tried the rand_forest() with engine set to randomForest, but due to the data size and dimension of the data set, run time was exceptionally high. Ranger proved a much faster implementation. 
-
-
-3. Explain how someone else can rerun your work 
-
-* We have a repository on GitHub (https://github.com/emzlaten/3220-Final-Code). To run the R markdown file, one needs to simply run all the code or just individual chunks. We used a seed of 42 for all splits and modeling. Our current R version is: 2026.10.1+239.
-
+- We have a repository on GitHub (<https://github.com/emzlaten/3220-Final-Code>). To run the R markdown file, one needs to simply run all the code or just individual chunks. We used a seed of 42 for all splits and modeling. Our current R version is 4.3.2 (2023-10-31). For the e-Means package, rust installation is required. If using Homebrew: brew install rust.
 
 ```{r setup2, echo=FALSE, include=FALSE}
 
@@ -537,33 +368,53 @@ calc_auc <- function(df, model_name) {
 
 ```
 
-
 ```{r Logistic Regression, echo=FALSE, include=FALSE}
 #fit logistic regression with assumed valuable predictors
 #predict Will_Buy_EV by features: everything except ID and also an interaction term of Income x ECL
 #(whether or not being environmentally concerned has a stronger effect on wealthy citizens than non-wealthy citizens)
 #underlying assumption is that ECL on its own is insufficient and some degree of income is required to make the decision to purchase an EV
+start_time = Sys.time()
 
 logit_fit <- glm(Will_Buy_EV ~ . - id + Annual_Income_USD:Environmental_Concern_Level,
   data = train_data,family = binomial(link = "logit"))
 
+end_time = Sys.time()
+
+print(paste0("Elapsed time for Logistic Regression: ", end_time-start_time, " seconds"))
+      
 # predict probabilities on validation data
 val_preds_logit <- val_data |>
   mutate(.pred_1 = predict(logit_fit, newdata = val_data, type = "response"),
     .pred_0 = 1 - .pred_1)
 
+#adding factor for predicted class
+val_preds_logit <- val_preds_logit |>
+  mutate(.pred_class = factor(ifelse(.pred_1 >= 0.175, "1", "0"), levels = c("0", "1")))
+
 calc_auc(val_preds_logit, "Logistic Regression")
 # [Logistic Regression] Validation ROC-AUC: 0.9384
-```
 
+conf_mat(val_preds_logit,truth = Will_Buy_EV, estimate = .pred_class)
+precision(val_preds_logit,truth = Will_Buy_EV, estimate = .pred_class, event_level = "second")
+recall(val_preds_logit, truth = Will_Buy_EV, estimate = .pred_class, event_level = "second")
+f_meas(val_preds_logit,truth = Will_Buy_EV, estimate = .pred_class, event_level = "second")
+
+```
 
 ```{r Random Forest, echo=FALSE, include=FALSE}
 
+start_time <- Sys.time()
+
 rf_fit <- ranger(formula = Will_Buy_EV ~ . - id,data = train_data,
-  num.trees = 300, #bagging (bootstrap aggregating) - 300 independent decision trees
+  num.trees = 100, #bagging (bootstrap aggregating) - 200 independent decision trees
   probability = TRUE,       # outputs probabilities rather than hard 0 or 1 classes
-  importance = "impurity",  # Gini feature importance rankings
+  importance = "impurity", # Gini feature importance rankings
+  mtry=2,
   seed = 42)
+
+end_time <- Sys.time()
+
+print(paste0("Elapsed time for Random Forest: ", end_time-start_time, " seconds"))
 
 # Predict on validation data
 rf_pred_obj <- predict(rf_fit, data = val_data)
@@ -574,10 +425,10 @@ val_preds_rf <- val_data |>
     .pred_0 = rf_pred_obj$predictions[, "0"])
 
 calc_auc(val_preds_rf, "Random Forest")
-#[Random Forest] Validation ROC-AUC: 0.9385
+#[Random Forest] Validation ROC-AUC: 0.9379
 ```
 
-```{r k-means, echo=FALSE, include=FALSE}
+```{r k-means fixed 9, echo=FALSE, include=FALSE}
 # Select the continuous features identified during EDA
 cluster_vars <- c("Annual_Income_USD", "Age", "Daily_Commute_km", "Environmental_Concern_Level")
 
@@ -593,10 +444,18 @@ train_sds   <- sapply(train_data[cluster_vars], sd)
 train_scaled <- scale(train_data[cluster_vars], center = train_means, scale = train_sds)
 val_scaled   <- scale(val_data[cluster_vars],   center = train_means, scale = train_sds)
 
-# fit k-means on the scaled training data (k = 5 clusters), 10 different starting configs,
+# fit k-means on the scaled training data (k = 9 clusters), 10 different starting configs,
 #and 25 number of reassignment iterations before stopping if centroids haven't converged
 set.seed(42)
-k_fit <- kmeans(train_scaled, centers = 5, nstart = 10, iter.max = 25)
+
+#timer
+start_time <- Sys.time()
+
+#chosen k=9 after iterating over different options. iter.max set to 25 as default to avoid poor convergence/getting stuck.
+suppressWarnings(k_fit <- kmeans(train_scaled, centers = 9, nstart = 10, iter.max = 25))
+
+end_time <- Sys.time()
+paste0("Time to run k-Means: ", (end_time - start_time), " seconds.")
 
 k_rates <- train_data |>
   mutate(cluster = k_fit$cluster) |>
@@ -626,15 +485,90 @@ val_preds_kmeans <- val_data |>
 
 calc_auc(val_preds_kmeans, "k-Means Clustering")
 #[k-Means Clustering] Validation ROC-AUC: 0.7779
+
+
+# converting to classifications using 'majority vote' considering class imbalance
+
+val_preds_kmeans <- val_data |>
+  mutate(cluster = val_clusters_k,
+         .pred_1 = k_rates$buy_rate[cluster],
+         .pred_0 = 1 - .pred_1,
+         #using baseline approach of 17.5%
+         .pred_class = factor(ifelse(.pred_1 >= .175, "1", "0"), levels=c("0", "1")))
 ```
 
+```{r k-Means Looped, echo=FALSE, include=FALSE}
+set.seed(42)
+k_means_results <- data.frame(Centroids = numeric(), 
+                     AUC = numeric(),
+                     Time = numeric())
+#timer
+for (k in c(3:15)) {
+start_time <- Sys.time()
 
-```{r e-means, echo=FALSE, include=FALSE}
+suppressWarnings(k_fit <- kmeans(train_scaled, centers = k, nstart = 10, iter.max = 25))
+
+end_time <- Sys.time()
+print(paste0("Time to run k-Means: ", (end_time - start_time), " seconds."))
+
+k_rates <- train_data |>
+  mutate(cluster = k_fit$cluster) |>
+  group_by(cluster) |>
+  summarize(buy_rate = mean(Will_Buy_EV == "1"))
+
+
+#t(k_fit$centers) 
+
+#typeof(k_rates$buy_rate)
+
+val_clusters_k <- apply(val_scaled, 1, function(individual) {
+  #k-fit$centers is a 5x4 matrix: (5 clusters x 4 features)
+  #transposing yields 4 x  matrix (4 features x 5 clusters)
+
+
+  distances <- colSums((t(k_fit$centers) - individual)^2)
+  #distances is now a vector full of values (distances) from each cluster
+  #return index of min column (aka which cluster produced the minimal distance)
+  #and assigns cluster # it most identifies the individual with
+  which.min(distances)})
+
+val_preds_kmeans <- val_data |>
+  mutate(cluster=val_clusters_k,
+         .pred_1 = k_rates$buy_rate[cluster],
+         .pred_0 = 1 - .pred_1,
+          #using baseline approach of 17.5%
+         .pred_class = factor(ifelse(.pred_1 >= .175, "1", "0"), levels=c("0", "1")))
+#
+print(paste0("At k = ", k, " centroids."))
+calc_auc(val_preds_kmeans, "k-Means Clustering")
+
+
+new_result <- data.frame(Centroid = k, AUC = roc_auc(val_preds_kmeans, truth = Will_Buy_EV, .pred_1, event_level = "second")$.estimate, Time = end_time - start_time)
+k_means_results <- rbind(new_result, k_means_results)
+#[k-Means Clustering] Validation ROC-AUC: 0.7779
+}
+
+k_means_results
+```
+
+```{r e-means looped, echo=FALSE, include=FALSE}
 
 set.seed(42)
-emeans_fit <- emeans(train_scaled, k=5)
 
-print(emeans_fit$centers)
+e_means_results <- data.frame(Centroids = numeric(), 
+                     AUC = numeric(),
+                     Time = numeric())
+#looped version to optimize k hyperparameter
+for (k in c(3:15)) {
+  
+start_time <- Sys.time()
+emeans_fit <- emeans(train_scaled, k=k)
+
+end_time <- Sys.time()
+paste0("Time to run e-Means: ", (end_time - start_time), " seconds.")
+
+
+#print(emeans_fit$centers)
 
 emeans_rates <- train_data |>
   mutate(cluster = emeans_fit$cluster) |>
@@ -644,7 +578,7 @@ emeans_rates <- train_data |>
             buy_rate = mean(Will_Buy_EV == "1")) |>
   arrange(cluster)
 
-print(emeans_rates |> arrange(desc(buy_rate)))
+#print(emeans_rates |> arrange(desc(buy_rate)))
 
 val_clusters_e <- apply(val_scaled, 1, function(person) {
   distances <- colSums((t(emeans_fit$centers) - person)^2)
@@ -653,44 +587,301 @@ val_clusters_e <- apply(val_scaled, 1, function(person) {
 val_preds_emeans <- val_data |>
   mutate(cluster = val_clusters_e,
          .pred_1 = emeans_rates$buy_rate[cluster],
+         .pred_0 = 1 - .pred_1,
+          #using baseline approach of 17.5%
+         .pred_class = factor(ifelse(.pred_1 >= .175, "1", "0"), levels=c("0", "1")))
+#print(paste0("At k = ", k, " centroids."))
+calc_auc(val_preds_emeans, "e-Means Clustering")
+
+new_result <- data.frame(Centroid = k, AUC = roc_auc(val_preds_emeans, truth = Will_Buy_EV, .pred_1, event_level = "second")$.estimate, Time = end_time - start_time)
+e_means_results <- rbind(new_result, e_means_results)
+}
+e_means_results
+```
+
+```{r e-Means fixed 11, echo=FALSE, include=FALSE}
+#standard, single approach with a fixed k = 11
+
+#timer
+start_time <- Sys.time()
+
+emeans_fit <- emeans(train_scaled, k=11)
+
+end_time <- Sys.time()
+paste0("Time to run e-Means: ", (end_time - start_time), " seconds.")
+
+#investigate consumer classification by features
+print(emeans_fit$centers)
+
+#assign clusters to each row / individual,
+#group by individual clusters, sum total, calculate mean to get proportion of yes/no
+# i.e. 0.418 for cluster 3, 0.040 for cluster 1
+# sort 
+emeans_rates <- train_data |>
+  mutate(cluster = emeans_fit$cluster) |>
+  group_by(cluster) |>
+  summarize(total = n(),
+            buyers = sum(Will_Buy_EV == "1"),
+            buy_rate = mean(Will_Buy_EV == "1")) |>
+  arrange(cluster)
+
+#print(emeans_rates |> arrange(desc(buy_rate)))
+
+val_clusters_e <- apply(val_scaled, 1, function(person) {
+  distances <- colSums((t(emeans_fit$centers) - person)^2)
+  which.min(distances)})
+
+head(val_clusters_e)
+
+val_preds_emeans <- val_data |>
+  mutate(cluster = val_clusters_e,
+         .pred_1 = emeans_rates$buy_rate[cluster],
          .pred_0 = 1 - .pred_1)
 
 calc_auc(val_preds_emeans, "e-Means Clustering")
 #[e-Means Clustering] Validation ROC-AUC: 0.7884
+
+# converting to classifications using 'majority vote' considering class imbalance
+
+val_preds_emeans <- val_data |>
+  mutate(cluster = val_clusters_e,
+         .pred_1 = emeans_rates$buy_rate[cluster],
+         .pred_0 = 1 - .pred_1,
+         #using baseline approach of 17.5%
+         .pred_class = factor(ifelse(.pred_1 >= .175, "1", "0"), levels=c("0", "1")))
+
+#head(val_preds_emeans)
+
+
 ```
 
+```{r e/k-Means ROC Tuning Comparison, echo=FALSE, include = FALSE}
+#e_tuning_results <- e_means_results |>
+#  select(Centroid, AUC, Time)
+#k_tuning_results <- k_means_results |>
+#  select(Centroid, AUC, Time)
+
+combined_results <- bind_rows(
+  e_means_results |> select(Centroid, AUC, Time) |> mutate(Model = "e-Means"),
+  k_means_results |> select(Centroid, AUC, Time) |> mutate(Model = "k-Means"))
+
+ggplot(combined_results, aes(x = Centroid, y = AUC, color = Model)) +
+  geom_line() +
+  geom_point() +
+  scale_x_continuous(breaks = 3:15) +
+  labs(title = "AUC Elbow Curve by Number of Centroids",
+    x = "Number of Centroids (k)",
+    y = "AUC Score")
+
+
+ggplot(combined_results, aes(x = Centroid, y = Time, color = Model, label = paste0(round(Time, 2), "s"))) +
+  geom_path() + 
+  geom_point() +
+  geom_text_repel(size = 3.5, max.overlaps = Inf, #avoid overlap
+    show.legend = FALSE) +
+  scale_x_continuous(breaks = 3:15) +
+  labs(color = "Model",
+    x = "Centroids",
+    y = "Time (s)",
+    title = "e-Means vs k-Means: Centroid vs Time")
+```
+
+```{r k-Means and e-Means metrics, echo=FALSE, include=FALSE}
+
+#baseline
+
+threshold <- 0.175
+
+conf_mat(val_preds_kmeans, truth=Will_Buy_EV, estimate=.pred_class)
+precision(val_preds_kmeans, truth=Will_Buy_EV, estimate=.pred_class, event_level="second")
+recall(val_preds_kmeans, truth=Will_Buy_EV, estimate=.pred_class,event_level="second")
+f_meas(val_preds_kmeans, truth=Will_Buy_EV, estimate=.pred_class,event_level="second")
+
+
+conf_mat(val_preds_emeans, truth=Will_Buy_EV, estimate=.pred_class)
+precision(val_preds_emeans, truth=Will_Buy_EV, estimate=.pred_class, event_level="second")
+recall(val_preds_emeans, truth=Will_Buy_EV, estimate=.pred_class,event_level="second")
+f_meas(val_preds_emeans, truth=Will_Buy_EV, estimate=.pred_class,event_level="second")
+
+```
 
 ```{r Result Comparison, echo=FALSE, include=FALSE}
 roc_all <- bind_rows(
   val_preds_logit  |> mutate(model = "Logistic Regression"),
   val_preds_rf     |> mutate(model = "Random Forest"),
-  val_preds_kmeans |> mutate(model = "k-Means (k=5)"),
-  val_preds_emeans |> mutate(model = "e-means (k=5)")) |>
+  val_preds_kmeans |> mutate(model = "k-Means (k=11)"),
+  val_preds_emeans |> mutate(model = "e-means (k=9)")) |>
+  #group by individual model and plot each individual ROC on one plot
   group_by(model) |>
   roc_curve(truth = Will_Buy_EV, .pred_1, event_level = "second")
 
 autoplot(roc_all) +
-  labs(
-    title = "ROC Curves",
+  labs(title = "ROC Curves",
     x = "False Positive Rate (1 - Specificity)",
-    y = "True Positive Rate (Sensitivity)"
-  )
+    y = "True Positive Rate (Sensitivity)")
 ```
 
+## 5. Results
 
+Due to the strong class imbalance (82.5% of non-buyers vs 17.5% of potential buyers) in Will_Buy_EV, accuracy alone is uninformative as a performance metric. A naive model guessing that all individuals have no interest in an EV would be 82.5% accurate. It would fail, however, to identify actual interested buyers. We used the following metrics to evaluate performance:
 
+- **Area under ROC curve (ROC-AUC)**: Our primary benchmark, ROC-AUC evaluates models' separation ability of positive and negative classes. The ROC curve plots the true positive rate versus the false positive rate, and the AUC is the area under that curve (between 0 and 1). A high value (close to 1) indicates a high probability that a model assigns a higher score to a positive individual than to a negative individual. This is valuable when the goal is to correctly identify positives (possible buyers) rather than being highly accurate, like in the case of the naive baseline. A marketing agency for EVs would likely care much more about sending marketing material to an interested party.
 
+- **Precision, Recall, and F1-Score**: We utilized these metrics to determine the consequences of different assignments. In particular, a false positive in this context represents an individual labeled as a potential buyer who, in reality, has no interest in buying an EV. False positives would result in wasting marketing resources contacting customers who have no interest in buying EVs. A false negative represents an individual labeled as a non-buyer when they actually are a potential buyer. False negatives would result in failing to target prospective buyers of EVs, thus potentially losing out on sales. For logistic regression and the clustering methods, predictions were evaluated using a baseline of 0.175 (the actual proportion of individuals interested in buying an EV).
 
+- **Computational Efficiency/Runtime**: We evaluated runtime using Sys.time() timers using the same hardware and calculated the time elapsed to run each model. For Random Forest using Ranger, we opted to avoid using num.threads to designate a number of threads to allocate, since performance would vary by machine. Thus, we used the baseline Ranger function.
 
+All models were evaluated on partitioned data using a seed of 42. Each team member developed and evaluated their own model:
 
+- Emery Zlaten: Logistic Regression
 
+- Austin Fischbach: Random Forest
 
+- Erick Ramirez: k-Means Clustering
 
+- Ryan Barile: e-Means Clustering
 
+## Benchmark Summary
 
+The below table compiles the final validation metrics and runtimes. All models evaluated using the 70-15-15 split.
 
+| Model | Technique | Validation ROC-AUC | Precision | Recall | F-1 Score | Runtime/Efficiency | Notes |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| Naive Baseline | Rule-based | 0.5000 | Undefined | 0 | 0 | Instant | Predicts 0 for all individuals (82.5% accuracy, 0% recall) |
+| k-Means (k=9) | Unsupervised | .8109 | .3488 | .8905 | .5013 | 21.07s | Clustering based on consumer types |
+| e-Means (k=11) | Unsupervised | .8141 | .3340 | .8877 | .4854 | **0.14s** | New, Meta FAIR algorithm |
+| Logistic Regression | Parametric GLM | .9384 | .5565 | **.8995** | **.6876** | 3.17s | Includes Income:ECL interaction term |
+| Random Forest | Non-Parametric | **0.9379** | **.7440** | .6170 | .6750 | 29.64s | Ensemble using 100 trees |
 
+### Model Performance & Confusion Matrices
 
+#### Baseline Model vs Primary Model Comparison
 
+- **Naive Baseline**: The simplest baseline predicts class 0 (non-willingness to buy an EV) for every individual. Although it would have an 82.5% accuracy, its true positive count is 0, yielding a recall of 0, F1-Score of 0, and an ROC-AUC of 0.5 (equivalent to random chance). This isn't particularly valuable information for an interested party to know, since it has no ability to predict potential buyers. In the context of purchase intent of EVs, targeting the small population actually interested in making a purchase is very valuable to interested parties.
 
+- **Primary model (Random Forest)**: Our primary predictive model is a random forest trained via ranger() with the hyperparameters mtry=2 and num.trees=100. On the validation set, it achieved the highest overall ROC-AUC of 0.9379.
 
+|             | Actual 0 | Actual 1 |
+|:-----------:|:--------:|:--------:|
+| Predicted 0 | 105,419  |  8,936   |
+| Predicted 1 |  4,959   |  14,420  |
+
+(produced using an 80/20 split, instead of a 70/15/15)
+
+- Precision: 0.7440 - When Random Forest flags an individual as a potential buyer, it is correct 74.4% of the time.
+
+- Recall: 0.6170 - The model captures 14,420 out of 23,356 actual buyers.
+
+- **Why their performance differs**: The naive baseline assumes the 15 consumer features hold no predictive power on willingness to buy an EV. In contrast, random forest cuts the feature space at different intervals. Consequently, random forest makes no assumptions about the types of relationships present in the data. By creating intervals of features at each split (mtry=2), it captures non-linear relationships, such as the effect where environmental concern results in a purchase if income is high enough.
+
+#### Logistic Regression
+
+We used a generalized linear model with an explicit interaction term: Annual Income : Environmental Concern Level. We believed there was a relationship between these two variables such that sliding values on one or the other in tandem would produce tangibly different predictions.
+
+|             | Actual 0 | Actual 1 |
+|:-----------:|:--------:|:--------:|
+| Predicted 0 |  70,287  |  1,757   |
+| Predicted 1 |  12,532  |  15,724  |
+
+- **Validation ROC-AUC**: 0.9384 (nearly identical to random forest's 0.9379 with 100 trees)
+
+- **Performance (using baseline threshold 0.175)**: Precision = **0.5565**, Recall = **0.8995**, F1-Score = **0.6876**
+
+- **Takeaway**: At the base rate, logistic regression captures nearly 90% of all potential EV buyers (missing just 1,757 out of 17,481), and yielding the highest F1-Score in our benchmark at 0.6876. Additionally, training was relatively quick at 3.17 seconds.
+
+#### Unsupervised Clustering Classification: k-Means & e-Means
+
+To evaluate whether natural demographic clusters alone can predict willingness to buy an EV, we chose four continuous variables: annual income, age, daily commute, and environmental concern level to build models off of. We scaled our continuous variables, created a number of clusters, and mapped each individual to a particular cluster. Based on the majority vote of that cluster, assignments were made (classifications). Thus, subsequent individuals falling in that cluster would automatically be assigned 0 or 1, depending on the majority of that cluster.
+
+k-Means (k=11):
+
+|             | Actual 0 | Actual 1 |
+|:-----------:|:--------:|:--------:|
+| Predicted 0 |  53,755  |  1,914   |
+| Predicted 1 |  29,064  |  15,567  |
+
+- **ROC-AUC: 0.8109** \| **Precision: 0.3488** \| **Recall: 0.8905** \| **F1: 0.5013** \| **Runtime: 21.07s** \|
+
+e-Means (k=9):
+
+|             | Actual 0 | Actual 1 |
+|:-----------:|:--------:|:--------:|
+| Predicted 0 |  51882   |  1,963   |
+| Predicted 1 |  30,937  |  15,518  |
+
+- **ROC/AUC: 0.8141** \| **Precision: 0.3340** \| **Recall: 0.8877** \| **F1: 0.4854** \| **Runtime: 0.14s** \|
+
+- **Computational difference of e-Means**: While both clustering approaches achieved comparable discrimination (roughly 0.81 ROC-AUC), e-Means completed in \~0.1 seconds compared to 15-18.7 seconds for traditional k-Means, a 150 times faster operation. By updating centroids through mini-batch exponential moving averages and dead-cluster revival, e-Means converged to a similar, if not superior clustering loss in a much quicker time.
+
+### Visualizations and Discussion
+
+![Figure 1: Multi-Model ROC Curve Comparison](autoplot_roc_auc.png){width="60%"}
+
+- **Figure 1 (ROC Curves)**: Displays the validation curves across all models. Random forest and logistic regression hug the upper-left boundary, nearly identical to one another. In contrast, the clustering methods performed worse, plateauing around 0.81. They still both significantly outperform the baseline of 0.5000 of flipping a coin.
+
+![Figure 2: Efficiency Comparison (AUC vs Runtime)](ekmeans_auc_vs_time.png){width="60%"}
+
+- **Figure 2 (AUC Curve by Number of Centroids**: Highlights the similarity in performance between e-Means and k-Means. e-Means consistently performs as well as, if not better, than traditional k-Means. Notably, we chose k=9 for e-Means as the improvement in AUC score seemed minimal compared to the added complexity of increasing clusters. For k-Means, we chose k=11, as it plateaud around that value, and increasing in clusters didn't seem to improve performance by a significant amount. However, any k value between nine, ten, or eleven seemed plausible to us, given the graph.
+
+![Figure 3: e-Means & k-Means Centroid vs Time](ekmeans_centroid_vs_time.png){width="60%"}
+
+- **Figure 3 (Centroid vs Time)**: Shows the general trend of runtime, given a different hyperparameter, k, for e-Means and k-Means. Notably, for k-Means, since the algorithm requires a certain value of initial centroid configurations to try (nstart=25), it may have to run up to 25 times to avoid poor convergence of clustering. e-Means, on the other hand, utilizes dead-cluster revival via splitting to avoid underutilized clusters. e-Means also utilizes mini-batch updates, instead of full-batch, in order to allow enough variance and noise to keep each centroid moving.
+
+![Figure 4: Random Forest Hyperparameter Tuning](random_forest_param.png){width="60%"}
+
+- **Figure 4 (Random Forest Hyperparameter Tuning)**: Shows the combinations of hyperparameters (mtry, trees) for our random forest ensemble. Given the range of AUC scores (0.934 - 0.9385), and the range of execution time (248 seconds - 2720 seconds), we ultimately decided to prioritize execution time between the top 3 candidates for AUC score, landing on mtry=2, trees=100. This choice primarily came from the substantially better runtime. In separate executions using num.threads set to 4, 6, or 10, we achieved execution times under 100 seconds, on average. Had we taken advantage of higher power machines, we would have seen much quicker times on this graph.
+
+## 6. Summary and Conclusions
+
+### Summary
+
+In this project, we designed and tested four machine learning algorithms to predict electric vehicle (EV) purchase intent from a synthetic dataset. The dataset includes 15 features, ranging from age and income to specific variables like accessibility of charging stations near home and work. Addressing a strong class imbalance of 82.5% to 17.5%, we partitioned our dataset into 70% train, 15% validation, and 15% testing while avoiding data leakage.
+
+Our primary model - a random forest ensemble - achieved the highest overall validation ROC-AUC of 0.9385 (and precision: 0.7440) under specific hyperparameters. It was closely matched by logistic regression with a validation ROC-AUC of 0.9384 (recall: 0.8995, F1: 0.6876). Both models outperformed our clustering methods, k-Means (0.8109) and e-Means (0.8141), as well as the naive baseline (0.5000). That being said, both k-Means and e-Means performed well for being unsupervised algorithms in their process of creating clusters. They performed well above the naive baseline.
+
+### Surprising Results
+
+1.  **The ineffectiveness of charging infrastructure as a predictor**: Despite our initial assumptions, exploratory analysis showed that quantity of charging stations near home or work had nearly no predictive power for willingness to buy an EV. While this is a synthetic dataset, we would have expected charging availability to be a highly valuable and strongly correlated variable.
+
+2.  **Dominance of wealth and environmental concern interaction**: EV adoption is largely driven by an interaction between annual income and one's environmental concern level. High environmental concern without high income results in a low conversion, while high income with a low environmental concern yields little to no adoption. Explicitly adding this interaction allowed logistic regression to achieve results nearing a 100-tree random forest ensemble.
+
+3.  **Unsupervised clustering methods to classify**: Without exposure to labels for our target variable, grouping consumers into archetypes achieved an ROC-AUC of 0.8141. Specific clusters could be identified where users with specific traits had a higher tendency to purchase EVs than a baseline. Additionally, tiers of users can be extracted, given a certain number of clusters produced in the modeling process.
+
+4.  **e-Means efficiency**: Meta FAIR's recently published e-Means algorithm achieved higher validation AUC than traditional k-Means while executing up to 150 times faster (0.14s vs 21.07s). This shows the ability of this algorithm to achieve near-identical results while massively reducing computational costs and speeding up testing.
+
+### Lessons Learned
+
+- **Metric choices in imbalanced problems**: High accuracy can be deceptive if a class imbalance exists. A naive classifier achieves 82.5% accuracy while identifying zero actual buyers, given the distribution of our dataset. ROC-AUC and adjustments to our threshold (17.5%) provided genuine real-world insights.
+
+- **Model selection trade-offs**: If the primary goal is to avoid wasting marketing resources (avoiding false positives), random forest is superior (precision = 0.744). If that's not the primary goal, and it is instead to maximize detection of buyers (maximizing true positives), logistic regression is superior (recall = 0.8995).
+
+### Future Work
+
+- **Testing additional interactions in logistic regression**: In the future, we could look at preparing more interaction terms to test in our logistic regression model. We assumed income and environmental concern level would be linked in some way, but there may be other features that hide a nonlinear relationship with one another.
+
+- **Feature adjustments**: While the data is synthetically generated, we found many of the variables to be distributed differently than we expected (notably charging station distributions). For the future, we could look at removing some of these features which may just be producing noise in the modeling process.
+
+## 7. Appendix
+
+### Code Repository & Data Links
+
+- e-Means documentation: <https://arxiv.org/abs/2611.09501>
+
+- e-Means visualizations : <https://e-means.github.io/>
+
+- github: <https://github.com/emzlaten/3220-Final-Code>
+
+- data set: <https://www.kaggle.com/competitions/playground-series-s6e9>
+
+### Team Contribution Table
+
+| Name | Report Sections | Models Built & Tested |
+|:--:|:--:|:--:|
+| Emery Zlaten | Section 1 (25%), Section 2 (20%), Section 3 (25%), Section 4 (40%), Section 5 (25%), Section 6 (20%) | Logistic Regression |
+| Erick Ramirez | Section 1 (25%), Section 2 (20%), Section 3 (25%), Section 4 (20%), Section 5 (25%), Section 6 (20%) | k-Means |
+| Ryan Barile | Section 1 (25%), Section 2 (40%), Section 3 (25%), Section 4 (20%), Section 5 (25%), Section 6 (20%) | e-Means |
+| Austin Fischbach | Section 1 (25%), Section 2 (20%), Section 3 (25%), Section 4 (20%), Section 5 (25%), Section 6 (40%) | Random Forest |
+
+### AI Usage
+
+- AI was used for debugging of graphs/visuals and to fact-check definitions and descriptions of tools and algorithms used (in particular, e-Means)
