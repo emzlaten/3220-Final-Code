@@ -10,4 +10,4 @@ The dataset contains 15 features including age, annual income, commute distance,
 
 To run the code, have the train.csv dataset, the test.csv dataset and TeamProject.rmd in the same directory, then knit TeamProject.rmd.
 
-To run the scripts, make sure pROC, tidyverse are installed. For the rmd file, make sure grrepal and emeansR are installed.
+To run the scripts, make sure pROC, tidyverse are installed. For the rmd file, make sure grrepal, emeansR, and ranger are installed. To install emeansR, rust needs to be installed, then install emeansR using this code "remotes::install_github("ToledoEM/emeansR")" if remotes is already installed.
