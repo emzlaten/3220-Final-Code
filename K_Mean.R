@@ -1,5 +1,6 @@
 # Select the continuous features identified during EDA
 cluster_vars <- c("Annual_Income_USD", "Age", "Daily_Commute_km", "Environmental_Concern_Level")
+train_data <- read.csv("train.csv")
 
 #standardize using training set means and standard deviations (to avoid leakage from val data)
 #k-means requires euclidean distance metric, so terms must be identical in axes
